@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam - Online Exam System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Online Exam System</h1>
+        <div class="exam-timer">
+            <span id="timer">Time Remaining: <strong id="timerValue">00:00</strong></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="exam-container">
+            <div class="exam-details">
+                <h2 id="examTitle">Exam Title</h2>
+                <p id="examDescription">Exam Description</p>
+            </div>
+
+            <form id="examForm">
+                <div id="questionsContainer">
+                    <!-- Questions will be dynamically loaded here -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="saveDraft()">Save Draft</button>
+                    <button type="submit" class="btn btn-primary">Submit Exam</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Online Exam System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/exam.js"></script>
+</body>
+</html>

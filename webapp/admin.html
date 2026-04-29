@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Online Exam System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .upload-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .upload-form .form-group {
+            margin-bottom: 15px;
+        }
+        .upload-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .upload-form input[type="file"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .upload-form input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .paper-list-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .paper-list-table th, .paper-list-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .paper-list-table th {
+            background: #e9ecef;
+        }
+        .paper-list-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Panel - Online Exam System</h1>
+        <nav>
+            <ul>
+                <li><a href="#home" onclick="showHomeLogout()">Home</a></li>
+                <li><a href="#dashboard" onclick="showDashboard()">Dashboard</a></li>
+                <li><a href="#users" onclick="showUsers()">Manage Students</a></li>
+                <li><a href="#exams" onclick="showExams()">Manage Exams</a></li>
+                <li><a href="#results" onclick="showResults()">View Results</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-container">
+            <div class="admin-sidebar">
+                <ul class="admin-menu">
+                    <li><a href="#home" onclick="showHomeLogout()">Home</a></li>
+                    <li><a href="#dashboard" onclick="showDashboard()">Dashboard</a></li>
+                    <li><a href="#users" onclick="showUsers()">Manage Students</a></li>
+                    <li><a href="#exams" onclick="showExams()">Manage Exams</a></li>
+                    <li><a href="#questions" onclick="showQuestions()">Manage Questions</a></li>
+                    <li><a href="#papers" onclick="showPapers()">Upload Papers</a></li>
+                    <li><a href="#results" onclick="showResults()">View Results</a></li>
+                </ul>
+            </div>
+
+            <div class="admin-content">
+                <div id="homeLogout" class="admin-section" style="display:none;">
+                    <h2>Home</h2>
+                    <p class="section-note">You are currently signed in to the admin panel.</p>
+                    <div id="adminLogoutMessage" class="admin-message success-message" style="display:none;"></div>
+                    <div class="logout-panel">
+                        <button type="button" class="btn btn-danger" id="adminLogoutButton">Logout</button>
+                    </div>
+
+                <div id="dashboard" class="admin-section">
+                    <h2>Dashboard</h2>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <h3>Total Students</h3>
+                            <p id="totalUsers">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Total Exams</h3>
+                            <p id="totalExams">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>Total Submissions</h3>
+                            <p id="totalSubmissions">0</p>
+                        </div>
+                </div>
+
+                <div id="users" class="admin-section" style="display:none;">
+                    <h2>Manage Students</h2>
+                    <div class="admin-toolbar">
+                        <div>
+                            <p class="section-note">Add students, set their login passwords, update details, and remove inactive accounts.</p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" class="btn btn-primary" id="newUserButton">Add Student</button>
+                            <button type="button" class="btn btn-info" id="importExcelButton">Import from Excel</button>
+                            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;">
+                        </div>
+
+                    <form id="userForm" class="admin-form" style="display:none;">
+                        <input type="hidden" id="userId">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="userName">Username</label>
+                                <input type="text" id="userName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email</label>
+                                <input type="email" id="userEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userPassword">Password</label>
+                                <input type="text" id="userPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userStatus">Status</label>
+                                <select id="userStatus" required>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Student</button>
+                            <button type="button" class="btn btn-secondary" id="cancelUserButton">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div id="userMessage" class="admin-message" style="display:none;"></div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Password</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+
+                <div id="exams" class="admin-section" style="display:none;">
+                    <h2>Manage Exams</h2>
+                    <div class="admin-toolbar">
+                        <div>
+                            <p class="section-note">Create exams, update schedules and scoring rules, and control availability for students.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="newExamButton">Add Exam</button>
+                    </div>
+
+                    <form id="examForm" class="admin-form" style="display:none;">
+                        <input type="hidden" id="examId">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="examTitle">Exam Title</label>
+                                <input type="text" id="examTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="examSubject">Subject</label>
+                                <input type="text" id="examSubject" required>
+                            </div>
+                            <div class="form-group form-group-wide">
+                                <label for="examDescription">Description</label>
+                                <textarea id="examDescription" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="examDuration">Duration (minutes)</label>
+                                <input type="number" id="examDuration" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="examQuestions">Total Questions</label>
+                                <input type="number" id="examQuestions" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="examPassingScore">Passing Score (%)</label>
+                                <input type="number" id="examPassingScore" min="1" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="examStartDate">Start Date</label>
+                                <input type="date" id="examStartDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="examType">Exam Type</label>
+                                <select id="examType" required>
+                                    <option value="MCQ">MCQ</option>
+                                    <option value="Theory">Theory</option>
+                                    <option value="Mixed">Mixed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="examStatus">Status</label>
+                                <select id="examStatus" required>
+                                    <option value="Active">Active</option>
+                                    <option value="Draft">Draft</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                            </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Exam</button>
+                            <button type="button" class="btn btn-secondary" id="cancelExamButton">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div id="examMessage" class="admin-message" style="display:none;"></div>
+
+                    <div class="admin-filters">
+                        <div class="form-group">
+                            <label for="examSearch">Search Exams</label>
+                            <input type="search" id="examSearch" placeholder="Search by title or subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="examStatusFilter">Filter Status</label>
+                            <select id="examStatusFilter">
+                                <option value="All">All Statuses</option>
+                                <option value="Active">Active</option>
+                                <option value="Draft">Draft</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </div>
+
+                    <div class="exam-summary" aria-label="Exam summary">
+                        <div class="summary-item">
+                            <span>Total</span>
+                            <strong id="examSummaryTotal">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Active</span>
+                            <strong id="examSummaryActive">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Draft</span>
+                            <strong id="examSummaryDraft">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Closed</span>
+                            <strong id="examSummaryClosed">0</strong>
+                        </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Exam</th>
+                                    <th>Subject</th>
+                                    <th>Type</th>
+                                    <th>Duration</th>
+                                    <th>Questions</th>
+                                    <th>Passing</th>
+                                    <th>Start Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="examsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                <div id="questions" class="admin-section" style="display:none;">
+                    <h2>Manage Questions</h2>
+                    <div class="admin-toolbar">
+                        <div>
+                            <p class="section-note">Add questions to exams, set options, choose the correct answer, and manage marks.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="newQuestionButton">Add Question</button>
+                    </div>
+
+                    <form id="questionForm" class="admin-form" style="display:none;">
+                        <input type="hidden" id="questionId">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="questionExam">Exam</label>
+                                <select id="questionExam" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="questionMarks">Marks</label>
+                                <input type="number" id="questionMarks" min="1" value="1" required>
+                            </div>
+                            <div class="form-group form-group-wide">
+                                <label for="questionText">Question</label>
+                                <textarea id="questionText" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="optionA">Option A</label>
+                                <input type="text" id="optionA" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="optionB">Option B</label>
+                                <input type="text" id="optionB" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="optionC">Option C</label>
+                                <input type="text" id="optionC" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="optionD">Option D</label>
+                                <input type="text" id="optionD" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="correctAnswer">Correct Answer</label>
+                                <select id="correctAnswer" required>
+                                    <option value="a">Option A</option>
+                                    <option value="b">Option B</option>
+                                    <option value="c">Option C</option>
+                                    <option value="d">Option D</option>
+                                </select>
+                            </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Question</button>
+                            <button type="button" class="btn btn-secondary" id="cancelQuestionButton">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div id="questionMessage" class="admin-message" style="display:none;"></div>
+
+                    <h3 class="subsection-title">Select Exam</h3>
+                    <div id="questionExamCards" class="question-exam-list"></div>
+
+                    <div id="questionManagerPanel" style="display:none;">
+                    <div class="admin-filters">
+                        <div class="form-group">
+                            <label for="selectedQuestionExamName">Selected Exam</label>
+                            <input type="text" id="selectedQuestionExamName" readonly>
+                            <input type="hidden" id="questionExamFilter" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="questionSearch">Search Questions</label>
+                            <input type="search" id="questionSearch" placeholder="Search question text">
+                        </div>
+
+                    <div class="exam-summary" aria-label="Question summary">
+                        <div class="summary-item">
+                            <span>Total Questions</span>
+                            <strong id="questionSummaryTotal">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total Marks</span>
+                            <strong id="questionSummaryMarks">0</strong>
+                        </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Exam</th>
+                                    <th>Correct</th>
+                                    <th>Marks</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="questionsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- NEW: Upload Papers Section for Digital Answer Sheet Evaluation -->
+                <div id="papers" class="admin-section" style="display:none;">
+                    <h2>Upload Scanned Answer Sheets</h2>
+                    <p class="section-note">Upload scanned answer sheets (PDF/JPG/PNG) for staff evaluation.</p>
+
+                    <div class="upload-form">
+                        <form id="uploadPaperForm" enctype="multipart/form-data">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="uploadStudentId">Student ID</label>
+                                    <input type="number" id="uploadStudentId" name="studentId" min="1" required placeholder="Enter student user ID">
+                                </div>
+                                <div class="form-group form-group-wide">
+                                    <label for="uploadPaperFile">Scanned Paper File</label>
+                                    <input type="file" id="uploadPaperFile" name="paperFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    <small>Allowed: PDF, JPG, JPEG, PNG (max 10MB)</small>
+                                </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="uploadPaperBtn">Upload Paper</button>
+                            </div>
+                        </form>
+                        <div id="uploadMessage" class="admin-message" style="display:none; margin-top: 15px;"></div>
+
+                    <h3>Uploaded Papers</h3>
+                    <div class="table-wrap">
+                        <table class="admin-table paper-list-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student</th>
+                                    <th>File</th>
+                                    <th>Status</th>
+                                    <th>Uploaded</th>
+                                    <th>Evaluator</th>
+                                </tr>
+                            </thead>
+                            <tbody id="papersTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No papers uploaded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                <div id="results" class="admin-section" style="display:none;">
+                    <h2>View Results</h2>
+                    <p class="section-note">Review student submissions, scores, pass/fail status, and submitted times.</p>
+
+                    <div class="admin-filters">
+                        <div class="form-group">
+                            <label for="resultExamFilter">Filter by Exam</label>
+                            <select id="resultExamFilter"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resultStatusFilter">Filter Status</label>
+                            <select id="resultStatusFilter">
+                                <option value="All">All Statuses</option>
+                                <option value="Passed">Passed</option>
+                                <option value="Failed">Failed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resultSearch">Search Student</label>
+                            <input type="search" id="resultSearch" placeholder="Search by username">
+                        </div>
+
+                    <div class="exam-summary" aria-label="Results summary">
+                        <div class="summary-item">
+                            <span>Total Submissions</span>
+                            <strong id="resultSummaryTotal">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Passed</span>
+                            <strong id="resultSummaryPassed">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Failed</span>
+                            <strong id="resultSummaryFailed">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Average Score</span>
+                            <strong id="resultSummaryAverage">0%</strong>
+                        </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Exam</th>
+                                    <th>Score</th>
+                                    <th>Marks</th>
+                                    <th>Correct</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Submitted</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody"></tbody>
+                        </table>
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Online Exam System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

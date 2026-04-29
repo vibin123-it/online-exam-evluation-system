@@ -1,0 +1,12 @@
+# Build output
+build/
+
+# Bundled JDK folders
+oracleJdk-26/
+webapp/oracleJdk-26/
+build/oracleJdk-26/
+
+# IDE/system
+*.log
+.DS_Store
+Thumbs.db

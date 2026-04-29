@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Online Exam System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Online Exam System</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="exam.html">Take Another Exam</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="results-container">
+            <div id="submissionSuccess" class="submission-success" style="display:none;">
+                <h2>Exam submitted successfully</h2>
+                <p>Your answers have been submitted. You can now logout safely.</p>
+                <a href="login.html" class="btn btn-primary">Logout</a>
+            </div>
+
+            <h2>Exam Results</h2>
+            
+            <div class="result-box">
+                <div class="result-summary">
+                    <h3 id="examName">Exam Name</h3>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="score">0</span>
+                            <span class="percent">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <table>
+                        <tr>
+                            <td>Correct Answers:</td>
+                            <td id="correctAnswers">0</td>
+                        </tr>
+                        <tr>
+                            <td>Total Questions:</td>
+                            <td id="totalQuestions">0</td>
+                        </tr>
+                        <tr>
+                            <td>Time Taken:</td>
+                            <td id="timeTaken">00:00</td>
+                        </tr>
+                        <tr>
+                            <td>Status:</td>
+                            <td id="status">Pending</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <a href="login.html" class="btn btn-primary">Logout</a>
+                <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Online Exam System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/result.js"></script>
+</body>
+</html>
